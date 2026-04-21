@@ -1,9 +1,9 @@
-# rustop
+# lightop
 
 一个轻量、简洁、美观的 Rust TUI 系统监控工具。
 
 ```
-                      rustop  ─  lightweight system monitor
+                          lightop
 ┌ CPU ─ 34.2% ──────────────────────────────────────────────────────┐
 │      CPU                              ▂▄▆█                        │
 │     34.2%                             ████                        │
@@ -27,7 +27,7 @@
 - **内存监控**：已用/总量（GB）+ 百分比 + 历史折线图
 - **GPU 监控**：自动检测 NVIDIA GPU（全平台）与 macOS GPU，无 GPU 时自动隐藏
 - **进程列表**：按 CPU 占用排序，显示 PID、名称、CPU%、MEM%、内存、运行时间、用户、命令行
-- **轻量**：Release 二进制仅 ~750 KB，依赖精简
+- **轻量**：lightop 的 Release 二进制仅 ~750 KB，依赖精简
 - **暗色主题**：CPU 青色、内存绿色、GPU 紫色、高负载红色高亮
 
 ## 安装
@@ -36,9 +36,9 @@
 
 ```bash
 # macOS / Linux
-curl -L -o rustop https://github.com/YOURNAME/rustop/releases/latest/download/rustop
-chmod +x rustop
-mv rustop /usr/local/bin/
+curl -L -o lightop https://github.com/YOURNAME/lightop/releases/latest/download/lightop
+chmod +x lightop
+mv lightop /usr/local/bin/
 ```
 
 ### 从源码编译
@@ -46,16 +46,16 @@ mv rustop /usr/local/bin/
 需要 Rust 工具链（≥ 1.70）：
 
 ```bash
-git clone https://github.com/YOURNAME/rustop.git
-cd rustop
+git clone https://github.com/YOURNAME/lightop.git
+cd lightop
 cargo build --release
-./target/release/rustop
+./target/release/lightop
 ```
 
 ## 使用
 
 ```bash
-rustop
+lightop
 ```
 
 键位：
@@ -67,7 +67,7 @@ rustop
 | `↓` / `j` | 向下选中进程 |
 
 ```bash
-rustop --help
+lightop --help
 ```
 
 ## 技术栈
@@ -79,7 +79,7 @@ rustop --help
 ## 项目结构
 
 ```
-rustop/
+lightop/
 ├── Cargo.toml
 ├── README.md
 └── src/
@@ -92,3 +92,7 @@ rustop/
 ## License
 
 MIT
+
+---
+
+constructed with kimi-2.6
