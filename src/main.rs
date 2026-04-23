@@ -17,9 +17,9 @@ use std::{io, time::Duration};
 fn main() -> io::Result<()> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() > 1 && (args[1] == "-h" || args[1] == "--help") {
-        println!("rustop - lightweight TUI system monitor");
+        println!("lightop - TUI system monitor");
         println!();
-        println!("Usage: rustop [OPTIONS]");
+        println!("Usage: lightop [OPTIONS]");
         println!();
         println!("Options:");
         println!("  -h, --help    Print help");
@@ -28,6 +28,7 @@ fn main() -> io::Result<()> {
         println!("  q             Quit");
         println!("  ↑/k           Move up");
         println!("  ↓/j           Move down");
+        println!("  Enter         Toggle process detail");
         return Ok(());
     }
 
@@ -71,9 +72,24 @@ fn run_app<B: Backend>(terminal: &mut Terminal<B>, app: &mut App) -> io::Result<
             if let Event::Key(key) = event::read()? {
                 if key.kind == KeyEventKind::Press {
                     match key.code {
-                        KeyCode::Char('q') | KeyCode::Char('Q') => app.quit(),
-                        KeyCode::Down | KeyCode::Char('j') => app.next_process(),
-                        KeyCode::Up | KeyCode::Char('k') => app.prev_process(),
+                        KeyCode::Char('q') | KeyCode::Char('Q') => {
+                            if app.show_detail {
+                                app.close_detail();
+                            } else {
+                                app.quit();
+                            }
+                        }
+                        KeyCode::Down | KeyCode::Char('j') => {
+                            if !app.show_detail {
+                                app.next_process();
+                            }
+                        }
+                        KeyCode::Up | KeyCode::Char('k') => {
+                            if !app.show_detail {
+                                app.prev_process();
+                            }
+                        }
+                        KeyCode::Enter => app.toggle_detail(),
                         _ => {}
                     }
                 }
